@@ -127,6 +127,7 @@ ShowWordCount: false
 
 - **2025 年**：[《区域零售数字化之道——信息技术驱动创新变革》](http://www.ccagm.org.cn/association-news/9754.html)，中国零售数字化年会快消行业数字化论坛。
 - **2026 年**：[《下沉市场企业的数字化及AI建设取舍与落地》](http://www.ccagm.org.cn/xh-activity/activities-huiyi/10178.html)，第九届零售业数字化年会暨数智生态论坛。
+- **2026 年**：[《AI进入零售现场：从技术能力到经营能力》](/posts/ai-enters-retail-from-chengde-to-shanghai/)，中国连锁经营协会（CCFA）2026零售创新大会。
 
 如果你想交流区域零售数字化、AI 在企业中的应用、基础架构与数据安全，或者地方互联网的历史，欢迎[给我发邮件](mailto:shennan@zisai.com)。
 
