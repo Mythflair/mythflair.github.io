@@ -1,7 +1,7 @@
 ---
 title: "从上板城到奥体，宽广在承德做的两件事"
 date: 2026-12-04T12:00:00+08:00
-draft: true
+draft: false
 slug: "chengde-entrepreneurs-roundtable-2026"
 description: "12月3日，我代表宽广参加承德市企业家座谈会。这篇文章按当天的发言稿，记下上板城智慧冷链、KG城市广场，以及我们在会上提出的三件事。"
 categories: ["承德"]
@@ -10,7 +10,6 @@ author: "沈楠"
 cover:
   image: "/images/chengde-entrepreneurs-roundtable-2026/speaking.webp"
   alt: "沈楠代表宽广控股集团在承德市企业家座谈会上发言"
-  relative: true
   hiddenInSingle: true
 ---
 
