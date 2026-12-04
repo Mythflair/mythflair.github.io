@@ -43,7 +43,7 @@ cover:
 
 对商户而言，靠街区本身的调性和步行街氛围，日常的常态化客流就已经很稳了；赶上奥体有大型赛事时客流翻倍，那就是实打实的锦上添花。
 
-![全市企业家座谈会会场](/images/chengde-entrepreneurs-roundtable-2026/meeting-room.png)
+![全市企业家座谈会会场](/images/chengde-entrepreneurs-roundtable-2026/meeting-room.webp)
 
 *全市企业家座谈会现场。画面截自《承德新闻》。*
 
