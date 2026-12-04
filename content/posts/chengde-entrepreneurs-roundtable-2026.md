@@ -10,7 +10,6 @@ author: "沈楠"
 cover:
   image: "/images/chengde-entrepreneurs-roundtable-2026/speaking.webp"
   alt: "沈楠代表宽广控股集团在承德市企业家座谈会上发言"
-  hiddenInSingle: true
 ---
 
 12月3日，代表宽广控股集团参加了承德市企业家座谈会，主要汇报了两个项目：一个是上板城的宽广智慧冷链生产加工基地，另一个是奥体片区的KG城市广场。
@@ -19,7 +18,7 @@ cover:
 
 <!--more-->
 
-![沈楠在座谈会上代表宽广控股集团发言](/images/chengde-entrepreneurs-roundtable-2026/speaking.webp)
+![沈楠在座谈会上学习市领导讲话精神](/images/chengde-entrepreneurs-roundtable-2026/listening.webp)
 
 *12月3日发言现场。画面截自《承德新闻》。*
 
@@ -32,8 +31,6 @@ cover:
 我在集团分管信息化，汇报时也顺带讲了仓库里的 AGV 智能搬运，以及门店端的 AI 补货和自然语言问数。其实对我来说，技术只是手段，用在园区里我最在乎一件事：**门店卖了多少、还剩多少，能不能让仓库和加工厂第一时间知道。** 前端的真实需求接得住，后端的生产排期和车辆配送才不会乱。
 
 按目前的推进计划，项目预计 2027 年二季度开工，年底逐步投产。测算下来，园区完全跑起来之后，年配送额大概在 30 亿元左右，食品加工厂年产值能过亿，还能给周边带来约 500 个就业岗位，日应急配送保障能力可以达到 1,000 吨。
-
-![沈楠在座谈会上学习市领导讲话精神](/images/chengde-entrepreneurs-roundtable-2026/listening.webp)
 
 ## 奥体KG城市广场：怎么把散落的商业连成片
 
