@@ -7,6 +7,7 @@ description: "12月3日，代表宽广参加承德市企业家座谈会。这篇
 categories: ["承德"]
 tags: ["承德", "宽广", "零售", "智慧冷链", "甜柿集"]
 author: "沈楠"
+wechatPublished: true
 cover:
   image: "/images/chengde-entrepreneurs-roundtable-2026/speaking-1.webp"
   alt: "沈楠代表宽广控股集团在承德市企业家座谈会上发言"
