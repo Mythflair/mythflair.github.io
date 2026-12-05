@@ -11,6 +11,7 @@ tags:
   - "职业随笔"
 categories:
   - "技术"
+wechatPublished: true
 cover:
   image: "/images/ccfa2026-committee/ccfa2026-committee-appointment.webp"
   alt: "中国连锁经营协会零售数字化技术应用工作委员会"

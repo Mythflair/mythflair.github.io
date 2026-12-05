@@ -7,6 +7,7 @@ categories: ["生活", "随笔"]
 tags: ["上海", "江苏老家", "父亲", "往事", "家族记忆"]
 description: "从1984年跟着父母第一次到上海，到四十八岁从上海站返程。四十多年间，几次南下，一头连着江苏老家，一头连着父亲。"
 summary: "六岁那年，父母带着我走过那条长长的南京路；四十八岁这年，我独自走进上海站踏上归途。跨越四十余年的来路与归路，写给老家，也写给父亲。"
+wechatPublished: true
 cover:
   image: "/images/shanghai-arrivals-and-departures/shanghai-bund-2026.webp" # 建议使用 WebP 格式以优化加载速度
   alt: "上海站内部的LED大屏"
