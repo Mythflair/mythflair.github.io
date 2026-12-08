@@ -220,6 +220,6 @@ done
 
 nvidia-smi命令:
 
-![调试好的四卡 GPU 推理服务器GPU列表](/images/mobile-cloud-t4-gpu-server-setup/Four-TeslaT4-cloud-gpu-server-nvidia-cmd.webp)
+![调试好的四卡 GPU 推理服务器GPU列表](/images/mobile-cloud-t4-gpu-server-setup/Four-TeslaT4-cloud-gpu-server-nvidia-wait-cmd.webp)
 
 
