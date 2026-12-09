@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>技术思考 on 紫塞</title>
+    <link>https://zisai.com/tags/%E6%8A%80%E6%9C%AF%E6%80%9D%E8%80%83/</link>
+    <description>Recent content in 技术思考 on 紫塞</description>
+    <image>
+      <title>紫塞</title>
+      <url>https://zisai.com/images/site/zisai-share-q88.webp</url>
+      <link>https://zisai.com/images/site/zisai-share-q88.webp</link>
+    </image>
+    <generator>Hugo -- 0.167.0</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 09 Dec 2026 23:56:00 +0800</lastBuildDate>
+    <atom:link href="https://zisai.com/tags/%E6%8A%80%E6%9C%AF%E6%80%9D%E8%80%83/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI 不会让你更轻松：从博客次日收录聊到一人公司的脑力过载</title>
+      <link>https://zisai.com/posts/ai-is-not-making-us-relaxed-t1-indexing-and-opc-reflections/</link>
+    <pubDate>Wed, 09 Dec 2026 23:56:00 +0800</pubDate>
+      <guid>https://zisai.com/posts/ai-is-not-making-us-relaxed-t1-indexing-and-opc-reflections/</guid>
+      <description>当折腾四张 T4 显卡的日志实现 Google 次日收录，我们在 AI 辅助创作中既感到欣喜又难免惶恐——而效率飙升的另一面，是脑力被彻底榨干的认知过载。</description>
+    </item>
+  </channel>
+</rss>

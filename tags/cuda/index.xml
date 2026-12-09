@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>CUDA on 紫塞</title>
+    <link>https://zisai.com/tags/cuda/</link>
+    <description>Recent content in CUDA on 紫塞</description>
+    <image>
+      <title>紫塞</title>
+      <url>https://zisai.com/images/site/zisai-share-q88.webp</url>
+      <link>https://zisai.com/images/site/zisai-share-q88.webp</link>
+    </image>
+    <generator>Hugo -- 0.167.0</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://zisai.com/tags/cuda/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>四张 T4 怎样跑起一个大模型：移动云 GPU 服务器配置与实测</title>
+      <link>https://zisai.com/posts/mobile-cloud-t4-gpu-server-setup/</link>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://zisai.com/posts/mobile-cloud-t4-gpu-server-setup/</guid>
+      <description>记录一台 Ubuntu 四卡 GPU 云主机从网络、SSH、存储、驱动和 Docker 配置，到 Qwen3-8B 单卡与四卡并行测速的全过程。</description>
+    </item>
+  </channel>
+</rss>
