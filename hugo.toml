@@ -469,8 +469,8 @@ keywords = [
 
 # Fill these only after provisioning the external services.
 [params.umami]
-  scriptURL = ""
-  websiteID = ""
+  scriptURL = "https://cloud.umami.is/script.js"
+  websiteID = "d61a81d3-e491-4203-8c93-3cdaf428a06f"
 [params.newsletter]
   url = ""
 
