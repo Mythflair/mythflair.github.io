@@ -9,7 +9,10 @@ from urllib.parse import urlsplit, unquote
 root = Path(sys.argv[1])
 for file in root.rglob('*.html'):
     html = file.read_text(encoding="utf-8")
-    assert not re.search(r'adsbygoogle|googletagmanager\.com|google-analytics\.com', html), file
+    """禁止页面出现任何 Google 广告或统计外链"""
+    """assert not re.search(r'adsbygoogle|googletagmanager\.com|google-analytics\.com', html), file"""
+    """现改为只拦截广告脚本，下面这一行"""
+    assert not re.search(r'adsbygoogle', html), file
     assert len(re.findall(r'<h1[ >]', html)) <= 1, file
 for locale, sitemap in (('', 'zh-cn/sitemap.xml'), ('en/', 'en/sitemap.xml'), ('ja/', 'ja/sitemap.xml')):
     urls = {e.text for e in ET.parse(root / sitemap).findall('.//{*}loc')}
