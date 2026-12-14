@@ -505,3 +505,7 @@ keywords = [
   tech = false
   technology = false
   "技術" = false
+
+[services]
+  [services.googleAnalytics]
+    id = 'G-5L9GMDCNHD'
