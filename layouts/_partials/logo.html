@@ -1,0 +1,11 @@
+{{- /* One transparent source for every logo placement. Hugo's generated URLs
+     change with the source content, avoiding stale fixed-path image caches. */ -}}
+{{- $logoPath := site.Params.zisai.logoImage | default "/images/site/zisai_logo_winter.webp" -}}
+{{- $image := partial "responsive-image.html" (dict "src" $logoPath "widths" (slice 112 224 336) "preferred" 224) -}}
+<img src="{{ $image.src }}"
+     {{ with $image.srcset }}srcset="{{ . }}"{{ end }}
+     sizes="{{ .sizes | default "54px" }}"
+     alt="{{ .alt | default "" }}"
+     width="{{ .width | default 54 }}" height="{{ .height | default 54 }}"
+     {{- with .class }} class="{{ . }}"{{ end }}
+     loading="{{ .loading | default "eager" }}" decoding="async">
