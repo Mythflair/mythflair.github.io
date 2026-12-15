@@ -187,3 +187,409 @@ function init(){
  }
 }
 init();
+
+/* =========================================
+   紫塞 · 避暑山庄
+   原创背景音乐《水心晚照》
+   纯 JavaScript 合成音乐
+   ========================================= */
+
+;(() => {
+
+  const btn = document.getElementById('audio');
+  if (!btn) return;
+
+  const music = new Audio();
+
+  music.loop = true;
+  music.preload = 'none';
+  music.setAttribute('playsinline', '');
+
+  let wanted = false;
+  let version = 0;
+
+  // 生成背景音乐
+  function createMusic() {
+
+    // 五声音阶旋律
+    const bars = [
+      'F--AB-A-', 'E--DE---',
+      'D-FAC--B', 'A----.FE',
+      'F--ED-b-', 'a-DEF--A',
+      'E--FE-a-', 'D-----..',
+
+      'A--BC---', 'B-A-F--E',
+      'D-EFA---', 'E----.D-',
+      'b-D-F-A-', 'B--AF--.',
+      'E--DE-F-', 'D-----..',
+
+      'F--AB-C-', 'H--CB-A-',
+      'C--BA-F-', 'E---.DE-',
+      'F--ED-b-', 'a-DEF--.',
+      'E--FE-a-', 'D-----..'
+    ];
+
+    const pitch = {
+      a: 57,
+      b: 59,
+      D: 62,
+      E: 64,
+      F: 66,
+      A: 69,
+      B: 71,
+      C: 74,
+      H: 76
+    };
+
+    // 低音伴奏
+    const bass = [
+      50,45,47,42,43,50,45,50,
+      47,42,43,45,47,43,45,50,
+      50,45,47,45,43,50,45,50
+    ];
+
+    const rate = 16000;
+    const N = 72 * rate;
+    const x = new Float32Array(N);
+    const s = Math.sin;
+
+    // 合成乐器
+    function note(at, n, len, v, flute = false) {
+
+      const w = 2 * Math.PI * 440 *
+        2 ** ((n - 69) / 12);
+
+      for (let i = 0; i < len * rate; i++) {
+
+        const t = i / rate;
+        const p = w * t;
+
+        const tail = Math.min(
+          1, (len - t) * 12
+        );
+
+        let y;
+
+        if (flute) {
+
+          // 箫声，加入轻微颤音
+          y = Math.min(1, t * 12) * (
+            s(p + .16 * s(31 * t)) +
+            .16 * s(2 * p)
+          );
+
+        } else {
+
+          // 古筝拨弦，模拟自然衰减
+          y = Math.min(1, t * 180) *
+            Math.exp(-2 * t) * (
+              s(p) +
+              .36 * s(2.002 * p) +
+              .17 * s(3.01 * p)
+            );
+        }
+
+        x[(at * rate + i) % N] +=
+          v * y * tail;
+      }
+    }
+
+    // 编排整首曲子
+    bars.forEach((bar, k) => {
+
+      note(k * 3, bass[k], 2.9, .21);
+
+      note(
+        k * 3 + 1.5,
+        bass[k] + 7,
+        1.5,
+        .12
+      );
+
+      for (let j = 0; j < 8; j++) {
+
+        const n = pitch[bar[j]];
+
+        if (!n) continue;
+
+        let l = 1;
+
+        while (bar[j + l] === '-') {
+          l++;
+        }
+
+        const a = k * 3 + j * .375;
+
+        // 前段古筝独奏
+        if (k < 8 || k >= 16) {
+          note(a, n, 2, .39);
+        }
+
+        // 中段箫声及后段合奏
+        if (k >= 8 && k < 20) {
+          note(
+            a,
+            n,
+            l * .375,
+            k < 16 ? .24 : .13,
+            true
+          );
+        }
+      }
+    });
+
+    // 在浏览器内存中生成 WAV 音频
+    const buf = new ArrayBuffer(44 + 2 * N);
+    const d = new DataView(buf);
+
+    function str(i, t) {
+      for (const c of t) {
+        d.setUint8(i++, c.charCodeAt(0));
+      }
+    }
+
+    str(0, 'RIFF');
+    str(8, 'WAVEfmt ');
+    str(36, 'data');
+
+    for (const [i, v] of [
+      [4, 36 + 2 * N],
+      [16, 16],
+      [24, rate],
+      [28, 2 * rate],
+      [40, 2 * N]
+    ]) {
+      d.setUint32(i, v, true);
+    }
+
+    for (const [i, v] of [
+      [20, 1],
+      [22, 1],
+      [32, 2],
+      [34, 16]
+    ]) {
+      d.setUint16(i, v, true);
+    }
+
+    for (let i = 0; i < N; i++) {
+      d.setInt16(
+        44 + 2 * i,
+        30000 * Math.tanh(x[i]),
+        true
+      );
+    }
+
+    return URL.createObjectURL(
+      new Blob([buf], {
+        type: 'audio/wav'
+      })
+    );
+  }
+
+  // 更新声音按钮
+  function updateButton(on) {
+
+    enabled = on;
+
+    icon(
+      $('#audio i'),
+      on ? 'sound' : 'muted'
+    );
+
+    btn.title = on
+      ? '关闭音乐与环境音'
+      : '开启音乐与环境音';
+
+    btn.setAttribute(
+      'aria-label',
+      btn.title
+    );
+
+    btn.setAttribute(
+      'aria-pressed',
+      String(on)
+    );
+  }
+
+  // 保留原有环境音、鸟鸣和脚步声
+  function startAmbient() {
+
+    try {
+
+      if (!ac) {
+
+        const AudioCtx =
+          window.AudioContext ||
+          window.webkitAudioContext;
+
+        if (!AudioCtx) return;
+
+        ac = new AudioCtx();
+
+        master = ac.createGain();
+        master.gain.value = 0;
+        master.connect(ac.destination);
+
+        breeze();
+      }
+
+      ac.resume().catch(() => {});
+
+      master.gain.setTargetAtTime(
+        .38,
+        ac.currentTime,
+        .3
+      );
+
+      clearTimeout(songTimer);
+
+      song();
+
+    } catch (e) {
+      console.warn('环境音暂不可用', e);
+    }
+  }
+
+  function stopMusic() {
+
+    version++;
+
+    music.pause();
+
+    clearTimeout(songTimer);
+
+    updateButton(false);
+
+    if (ac && master) {
+
+      master.gain.setTargetAtTime(
+        0,
+        ac.currentTime,
+        .08
+      );
+    }
+  }
+
+  // 播放音乐
+  function playMusic() {
+
+    const current = ++version;
+
+    try {
+
+      if (!music.src) {
+        music.src = createMusic();
+      }
+
+      // 直接由用户点击触发播放
+      const result = music.play();
+
+      // 同时尝试唤醒手机音频上下文
+      try {
+
+        const AudioCtx =
+          window.AudioContext ||
+          window.webkitAudioContext;
+
+        if (!ac && AudioCtx) {
+
+          ac = new AudioCtx();
+
+          master = ac.createGain();
+          master.gain.value = 0;
+          master.connect(ac.destination);
+
+          breeze();
+        }
+
+        if (ac) {
+          ac.resume().catch(() => {});
+        }
+
+      } catch (e) {
+        console.warn('音频上下文不可用', e);
+      }
+
+      if (result) {
+
+        result.catch(e => {
+
+          if (current !== version) return;
+
+          wanted = false;
+
+          stopMusic();
+
+          message('请再次点击声音按钮');
+
+          console.warn('音乐播放失败', e);
+        });
+      }
+
+    } catch (e) {
+
+      wanted = false;
+
+      stopMusic();
+
+      message('当前浏览器无法播放音乐');
+
+      console.warn(e);
+    }
+  }
+
+  // 确认真正开始播放
+  music.onplaying = () => {
+
+    if (!wanted || document.hidden) {
+
+      music.pause();
+      return;
+    }
+
+    if (!enabled) {
+
+      updateButton(true);
+
+      startAmbient();
+
+      message('♫ 正在播放 · 水心晚照');
+    }
+  };
+
+  // 接管原来的声音按钮
+  btn.onclick = () => {
+
+    wanted = !wanted;
+
+    if (wanted) {
+
+      playMusic();
+
+    } else {
+
+      stopMusic();
+
+      message('已关闭音乐与环境音');
+    }
+  };
+
+  // 切换到后台时暂停音乐
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+
+      if (document.hidden) {
+
+        stopMusic();
+
+      } else if (wanted) {
+
+        playMusic();
+      }
+    }
+  );
+
+  updateButton(false);
+
+})();
