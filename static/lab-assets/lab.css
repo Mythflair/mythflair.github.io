@@ -1,0 +1,10 @@
+#zs-lab {padding:2rem 0 4rem;color:var(--primary)}
+#zs-lab small {font:600 .8rem/2 system-ui;letter-spacing:.14em;color:var(--secondary)}
+#zs-lab h1 {font-size:clamp(2rem,5vw,3rem);margin:.25rem 0}
+#zs-lab p {color:var(--secondary);line-height:1.85;font-size:1rem}
+#zs-lab .zs-work {display:block;overflow:hidden;margin-top:2rem;border:1px solid var(--border);background:var(--entry);border-radius:16px;transition:border-color .2s}
+#zs-lab .zs-work:is(:hover,:focus-visible) {border-color:var(--primary)}
+#zs-lab img {display:block;width:100%;height:auto}
+#zs-lab .zs-work div {padding:clamp(18px,4vw,32px)}
+#zs-lab h2 {margin:.4rem 0;font-size:1.6rem}
+#zs-lab strong {display:block;margin-top:1.25rem;font-size:.95rem}
