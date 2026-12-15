@@ -1,3 +1,0 @@
-{{- with resources.Get (printf "images/mascot/%s.webp" .) -}}
-  <img class="zisai-mascot zisai-mascot--{{ $ }}" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" aria-hidden="true" decoding="async">
-{{- end -}}
