@@ -8,3 +8,6 @@
 #zs-lab .zs-work div {padding:clamp(18px,4vw,32px)}
 #zs-lab h2 {margin:.4rem 0;font-size:1.6rem}
 #zs-lab strong {display:block;margin-top:1.25rem;font-size:.95rem}
+main.main:has(.zs-work-page){max-width:calc(1280px + 2 * var(--gap,24px))}
+.zs-work-page :is(.post-header,.post-content>p,.post-content>blockquote,.post-content>hr){max-width:var(--main-width,760px);margin-inline:auto}
+.zs-work-page .post-title{margin-top:16px}

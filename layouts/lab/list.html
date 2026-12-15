@@ -1,10 +1,17 @@
 {{ define "main" }}
-<link rel="stylesheet" href="{{ "lab-assets/lab.css" | relURL }}">
+<link rel="stylesheet" href="{{ "lab/css/lab.css" | relURL }}">
 <section id="zs-lab">
   <header><small>ZISAI　/　LAB</small><h1>{{ .Title }}</h1>{{ .Content }}</header>
   {{ range .RegularPages.ByDate.Reverse }}
     <a class="zs-work" href="{{ .RelPermalink }}">
-      {{ with .Params.cover }}<img src="{{ .image | relURL }}" alt="{{ .alt | default "" }}">{{ end }}
+      {{ $page := . }}
+      {{ with .Params.cover }}
+        {{ $src := .image | relURL }}
+        {{ if .relative }}
+          {{ with $page.Resources.GetMatch .image }}{{ $src = .RelPermalink }}{{ end }}
+        {{ end }}
+        <img src="{{ $src }}" alt="{{ .alt | default "" }}">
+      {{ end }}
       <div>
         <small>{{ .Date.Format "2006.01.02" }}</small>
         <h2>{{ .Title }}</h2>

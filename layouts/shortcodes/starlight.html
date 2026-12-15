@@ -1,0 +1,44 @@
+{{- $bundle := .Page -}}
+{{- if not ($bundle.Resources.GetMatch "stars.json") -}}
+  {{- $bundle = .Page.Site.GetPage "/lab/starlight" -}}
+{{- end -}}
+{{- if not $bundle -}}
+  {{- errorf "starlight: missing lab/starlight page bundle (%s)" .Position -}}
+{{- else -}}
+  {{- $photo := $bundle.Resources.GetMatch "starlight.webp" -}}
+  {{- $file := $bundle.Resources.GetMatch "stars.json" -}}
+  {{- if not (and $photo $file) -}}
+    {{- errorf "starlight: stars.json and starlight.webp required at %s" .Position -}}
+  {{- else -}}
+    {{- $stars := $file | transform.Unmarshal -}}
+<link rel="stylesheet" href="{{ "lab/css/starlight.css" | relURL }}">
+<div class="zs-star" role="region" aria-label="交互星图">
+  <div class="zs-tools" hidden>
+    <button type="button" data-action="raw" aria-pressed="false">对照原片</button>
+    <button type="button" data-action="full" aria-pressed="false">完整画面</button>
+    <button type="button" data-action="zoom" aria-pressed="false">放大星图</button>
+    <button type="button" data-action="screen" aria-pressed="false">全屏浏览</button>
+  </div>
+  <div class="zs-sky" tabindex="0">
+    <svg viewBox="0 0 2048 875" aria-label="承德窗前的九颗星">
+      <image href="{{ $photo.RelPermalink }}" width="2048" height="1536"/>
+    </svg>
+  </div>
+  <div class="zs-note" aria-live="polite">点选星名或表格查看详情，左右滑动浏览星图。</div>
+  <div class="zs-table">
+    <table aria-label="星光出发时的年代与人物">
+      <thead><tr><th>星名</th><th>距离 / 光年</th><th>约公元</th><th>朝代</th><th>人物</th><th>约周岁</th></tr></thead>
+      <tbody>
+      {{ range $stars }}
+        <tr class="{{ .group }}" data-star="{{ . | jsonify }}">
+          <td>{{ .name }}<em>{{ .english }}</em></td><td>{{ .distance }}</td>
+          <td>{{ .year }}</td><td>{{ .era }}</td><td>{{ .person }}</td><td>{{ .age }} 岁</td>
+        </tr>
+      {{ end }}
+      </tbody>
+    </table>
+  </div>
+</div>
+<script defer src="{{ "lab/js/starlight.js" | relURL }}"></script>
+  {{- end -}}
+{{- end -}}

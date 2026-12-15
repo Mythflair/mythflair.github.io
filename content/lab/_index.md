@@ -1,7 +1,6 @@
 ---
 title: "紫塞实验室"
 description: "一些由好奇心引发的小实验。"
-layout: "lab-index"
 url: "/lab/"
 menu:
   main:
