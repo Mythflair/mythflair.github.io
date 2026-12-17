@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>机器学习 on 紫塞</title>
+    <link>https://zisai.com/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/</link>
+    <description>Recent content in 机器学习 on 紫塞</description>
+    <image>
+      <title>紫塞</title>
+      <url>https://zisai.com/images/site/zisai-share-q88.webp</url>
+      <link>https://zisai.com/images/site/zisai-share-q88.webp</link>
+    </image>
+    <generator>Hugo -- 0.167.0</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 17 Dec 2026 14:16:00 +0800</lastBuildDate>
+    <atom:link href="https://zisai.com/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>从算力测试到销量预测：模型复杂度与预测能力的边界</title>
+      <link>https://zisai.com/before-the-first-order/</link>
+    <pubDate>Thu, 17 Dec 2026 14:16:00 +0800</pubDate>
+      <guid>https://zisai.com/before-the-first-order/</guid>
+      <description>紫塞 AI 实验室第一阶段总结。通过六组实验，考察计算开销、特征选择与模型复杂度对预测结果的影响，并讨论从模拟数据走向真实业务验证的条件。</description>
+    </item>
+  </channel>
+</rss>
