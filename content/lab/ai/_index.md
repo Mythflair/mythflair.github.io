@@ -6,6 +6,11 @@ description: "从计算机底层原理到人工智能应用，记录一个互联
 author: "沈楠"
 weight: 1
 url: "/lab/ai/"
+menu:
+  main:
+    identifier: "ai"
+    name: "AI"
+    weight: 70
 ---
 
 ## 关于实验室
