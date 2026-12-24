@@ -1,7 +1,7 @@
 ---
 title: "我的计算机，戴着一枚帽徽"
 date: 2026-12-24T17:25:00+08:00
-draft: true
+draft: false
 author: "沈楠"
 description: "从一张切蛋糕的合影，翻到十五岁当通信兵时的老照片。三十三年后，我又给自己的计算机拍了张照。"
 categories: ["生活"]
