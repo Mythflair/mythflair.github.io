@@ -65,3 +65,101 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
           force_orphan: true
+
+  indexnow:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    continue-on-error: true
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-site
+          path: public/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - name: Restore previous main branch manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/indexnow"
+          ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=zisai-indexnow-v1&per_page=100" --jq '.artifacts | sort_by(.id) | reverse | .[] | select(.expired==false and .workflow_run.head_branch=="main" and .workflow_run.head_repository_id==.workflow_run.repository_id) | .workflow_run.id')
+          for id in $ids; do
+            event=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '.event')
+            if [[ "$event" == push || "$event" == workflow_dispatch ]]; then
+              gh run download "$id" -n zisai-indexnow-v1 -D "$RUNNER_TEMP/indexnow"
+              test -s "$RUNNER_TEMP/indexnow/state.json"
+              break
+            fi
+          done
+      - name: Verify live pages and notify IndexNow
+        env:
+          SEND: ${{ vars.INDEXNOW_ENABLED }}
+        run: python scripts/zisai_indexnow.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zisai-indexnow-v1
+          path: ${{ runner.temp }}/indexnow/state.json
+          if-no-files-found: error
+          overwrite: true
+
+  baidu:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    continue-on-error: true
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: validated-site
+          path: public/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - name: Restore previous main branch manifest
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/indexnow"
+          ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=zisai-baidu-v2&per_page=100" --jq '.artifacts | sort_by(.id) | reverse | .[] | select(.expired==false and .workflow_run.head_branch=="main" and .workflow_run.head_repository_id==.workflow_run.repository_id) | .workflow_run.id')
+          for id in $ids; do
+            event=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '.event')
+            if [[ "$event" == push || "$event" == workflow_dispatch ]]; then
+              gh run download "$id" -n zisai-baidu-v2 -D "$RUNNER_TEMP/indexnow"
+              test -s "$RUNNER_TEMP/indexnow/state.json"
+              break
+            fi
+          done
+      - name: Verify live pages and notify Baidu
+        env:
+          CHANNEL: baidu
+          BAIDU_TOKEN: ${{ secrets.BAIDU_TOKEN }}
+          SEND: ${{ vars.BAIDU_ENABLED }}
+        run: python scripts/zisai_indexnow.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
+        with:
+          name: zisai-baidu-v2
+          path: ${{ runner.temp }}/indexnow/state.json
+          if-no-files-found: warn
+          overwrite: true

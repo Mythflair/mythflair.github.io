@@ -56,13 +56,38 @@ def submit(urls):
         if r.status not in (200,202):
             raise RuntimeError('Unexpected IndexNow response')
 
+def baidu_push(url):
+    token = os.getenv('BAIDU_TOKEN','').strip()
+    if not token or any(c in token for c in '?&/'):
+        raise RuntimeError('Check the BAIDU_TOKEN repository secret (token only)')
+    endpoint = 'https://data.zz.baidu.com/urls?site=https://zisai.com&token=' + quote(token,safe='')
+    try:
+        req = Request(endpoint, url.encode(), {'Content-Type':'text/plain'})
+        with build_opener(NoRedirect).open(req,timeout=20) as r:
+            result = json.load(r)
+        remaining = result.get('remain')
+        if type(remaining) is not int:
+            remaining = None
+        if result.get('success') != 1 or result.get('not_same_site') or result.get('not_valid'):
+            raise ValueError()
+    except HTTPError as e:
+        raise RuntimeError(f'Baidu HTTP {e.code}. Check quota and secret.') from None
+    except Exception:
+        raise RuntimeError('Baidu HTTPS or API error. Check quota, site and token.') from None
+    print('Baidu success=1 remain=',remaining)
+    return remaining
+
 def main():
+    baidu = os.getenv('CHANNEL') == 'baidu'
+
     state = Path(os.environ['RUNNER_TEMP'])/'indexnow/state.json'
     current = {}
     for file in Path('public').rglob('*.html'):
         result = article(file.read_text(encoding='utf8'))
         if result:
             url, digest = result
+            if baidu and url.startswith((BASE+'/en/',BASE+'/ja/')):
+                continue
             if url in current:
                 raise ValueError('Duplicate canonical: '+url)
             current[url] = digest
@@ -73,6 +98,9 @@ def main():
     if old is None:
         print('::warning::No prior manifest. Baseline only, no submission.')
     else:
+        if baidu:
+            old = {u:h for u,h in old.items() if u in current}
+            state.write_text(json.dumps(old,sort_keys=True))
         changes = sorted(u for u in current.keys() | old.keys() if current.get(u)!=old.get(u))
         for u in changes:
             print('ADD' if u not in old else 'REMOVE' if u not in current else 'UPDATE',u)
@@ -81,6 +109,35 @@ def main():
         if changes and os.getenv('SEND')!='true':
             print('Dry run. Keeping previous baseline.')
             return
+    if baidu:
+        if old is None:
+            state.write_text(json.dumps(current,sort_keys=True))
+            return
+        changes.sort(key=lambda u:u in old)
+        pending = set(changes)
+        for attempt in range(6):
+            if not pending:
+                break
+            for u in changes:
+                if u not in pending:
+                    continue
+                try:
+                    if not live(u,current[u]):
+                        continue
+                except (OSError,UnicodeError):
+                    continue
+                remain = baidu_push(u)
+                old[u] = current[u]
+                state.write_text(json.dumps(old,sort_keys=True))
+                pending.remove(u)
+                if remain == 0 and pending:
+                    print('::warning::Quota exhausted. Retry next day:',len(pending))
+                    return
+            if pending and attempt < 5:
+                time.sleep(15)
+        if pending:
+            print('::warning::Still waiting for live pages:',len(pending))
+        return
     pending = set(changes) if old is not None else set()
     for attempt in range(12):
         try:
