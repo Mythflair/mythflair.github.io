@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>本地推理 on 紫塞</title>
+    <link>https://zisai.com/tags/%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86/</link>
+    <description>Recent content in 本地推理 on 紫塞</description>
+    <image>
+      <title>紫塞</title>
+      <url>https://zisai.com/images/site/zisai-share-q88.webp</url>
+      <link>https://zisai.com/images/site/zisai-share-q88.webp</link>
+    </image>
+    <generator>Hugo -- 0.167.0</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://zisai.com/tags/%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>四张老 T4 的另一种可能：一次 Magnitude 大模型推理实测</title>
+      <link>https://zisai.com/posts/magnitude-on-four-tesla-t4-gpus/</link>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://zisai.com/posts/magnitude-on-four-tesla-t4-gpus/</guid>
+      <description>从 CUDA 兼容性、Vulkan 加速到 SSH 加密隧道，在四张 Tesla T4 上实测 Magnitude 与 Qwen4 35B-A3B，并重新思考本地 AI 推理的技术选型。</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>通信兵 on 紫塞</title>
+    <link>https://zisai.com/tags/%E9%80%9A%E4%BF%A1%E5%85%B5/</link>
+    <description>Recent content in 通信兵 on 紫塞</description>
+    <image>
+      <title>紫塞</title>
+      <url>https://zisai.com/images/site/zisai-share-q88.webp</url>
+      <link>https://zisai.com/images/site/zisai-share-q88.webp</link>
+    </image>
+    <generator>Hugo -- 0.167.0</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 24 Dec 2026 17:25:00 +0800</lastBuildDate>
+    <atom:link href="https://zisai.com/tags/%E9%80%9A%E4%BF%A1%E5%85%B5/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>我的计算机，戴着一枚帽徽</title>
+      <link>https://zisai.com/posts/my-computer-wears-a-cap-badge/</link>
+    <pubDate>Thu, 24 Dec 2026 17:25:00 +0800</pubDate>
+      <guid>https://zisai.com/posts/my-computer-wears-a-cap-badge/</guid>
+      <description>从一张切蛋糕的合影，翻到十五岁当通信兵时的老照片。三十三年后，我又给自己的计算机拍了张照。</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>AI 问数 on 紫塞</title>
+    <link>https://zisai.com/tags/ai-%E9%97%AE%E6%95%B0/</link>
+    <description>Recent content in AI 问数 on 紫塞</description>
+    <image>
+      <title>紫塞</title>
+      <url>https://zisai.com/images/site/zisai-share-q88.webp</url>
+      <link>https://zisai.com/images/site/zisai-share-q88.webp</link>
+    </image>
+    <generator>Hugo -- 0.167.0</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 24 Dec 2026 15:00:00 +0800</lastBuildDate>
+    <atom:link href="https://zisai.com/tags/ai-%E9%97%AE%E6%95%B0/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>软件还在，界面却在消失，当人不再需要适应软件。关于 AI 时代软件形态的思考。</title>
+      <link>https://zisai.com/posts/what-is-left-for-software/</link>
+    <pubDate>Thu, 24 Dec 2026 15:00:00 +0800</pubDate>
+      <guid>https://zisai.com/posts/what-is-left-for-software/</guid>
+      <description>为了保存一段 AI 技术分享的回放，我找了个下载工具，最后却没用上。从一条命令到宽广的 AI 问数，再到企业更换人力资源系统，我想了想，往后还有多少软件操作需要人去学。</description>
+    </item>
+  </channel>
+</rss>

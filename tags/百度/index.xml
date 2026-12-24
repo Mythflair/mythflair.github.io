@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>百度 on 紫塞</title>
+    <link>https://zisai.com/tags/%E7%99%BE%E5%BA%A6/</link>
+    <description>Recent content in 百度 on 紫塞</description>
+    <image>
+      <title>紫塞</title>
+      <url>https://zisai.com/images/site/zisai-share-q88.webp</url>
+      <link>https://zisai.com/images/site/zisai-share-q88.webp</link>
+    </image>
+    <generator>Hugo -- 0.167.0</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 24 Dec 2026 22:40:00 +0800</lastBuildDate>
+    <atom:link href="https://zisai.com/tags/%E7%99%BE%E5%BA%A6/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>给紫塞装上了主动推送，谁会先搜到这篇文章？</title>
+      <link>https://zisai.com/posts/who-will-find-this-post-first/</link>
+    <pubDate>Thu, 24 Dec 2026 22:40:00 +0800</pubDate>
+      <guid>https://zisai.com/posts/who-will-find-this-post-first/</guid>
+      <description>给紫塞网的 Hugo 发布流程接入 IndexNow 和百度普通收录 API，记录 GitHub Actions 首次运行的结果，再用这篇文章试试 Google、必应和百度的收录速度。</description>
+    </item>
+  </channel>
+</rss>
