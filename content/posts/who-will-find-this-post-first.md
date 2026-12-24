@@ -1,6 +1,6 @@
 ---
 title: "给紫塞装上了主动推送，谁会先搜到这篇文章？"
-date: 2026-12-24
+date: 2026-12-24T22:40:00+08:00
 slug: "who-will-find-this-post-first"
 description: "给紫塞网的 Hugo 发布流程接入 IndexNow 和百度普通收录 API，记录 GitHub Actions 首次运行的结果，再用这篇文章试试 Google、必应和百度的收录速度。"
 summary: "晚上十点二十五分，紫塞的两项推送任务都跑完了。识别出两百多个页面，一条也没推。想试试效果，看来还得再写一篇。"
