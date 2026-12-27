@@ -8,8 +8,8 @@ summary: "今年八月，我花了两万七千多元，给自己攒了台新电�
 categories: ["生活"]
 tags: ["外星人", "攒电脑", "ProArt", "通信兵", "人工智能"]
 cover:
-  image: "/images/alienware-aurora-r6-eight-years-later/alienware-aurora-r6-eight-years-later.webp"
-  alt: "家里的华硕 ProArt 主机，黑色竖向格栅上端戴着一枚八一大帽徽。"
+  image: "/images/proart-with-pla-cap-badge/alienware-aurora-r6-eight-years-later.webp"
+  alt: "陪伴我八年的外星人 Alienware Aurora R6"
   relative: false
   hiddenInSingle: true
 ---
@@ -62,7 +62,7 @@ cover:
 
 今天倒是有些好奇，八年间，我究竟按过多少次那颗外星人脑袋？
 
-![陪伴我八年的外星人 Alienware Aurora R6 台式计算机，机箱上的外星人标志依然亮着金色的光。](/images/alienware-aurora-r6-eight-years-later/alienware-aurora-r6-eight-years-later.webp)
+![陪伴我八年的外星人 Alienware Aurora R6 台式计算机，机箱上的外星人标志依然亮着金色的光。](/images/proart-with-pla-cap-badge/alienware-aurora-r6-eight-years-later.webp)
 
 ## 新来的，已经戴上了帽徽
 
