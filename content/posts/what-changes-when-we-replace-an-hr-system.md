@@ -7,7 +7,7 @@ description: "宽广从朗新迁往北森。借这次人力资源数字化项目
 categories: ["技术"]
 tags: ["企业信息化", "系统迁移", "人力资源", "零售", "北森", "朗新"]
 cover:
-  image: "/images/kuanguang-beisen-kickoff-2026.webp"
+  image: "/images/kuanguang-beisen-kickoff-2026/kuanguang-beisen-kickoff-2026.webp"
   alt: "宽广控股集团与北森项目团队在启动会现场合影"
   caption: "2026年12月23日，宽广控股集团与北森人力资源数字化项目启动会。"
   relative: false
