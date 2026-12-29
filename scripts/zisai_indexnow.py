@@ -71,9 +71,20 @@ def baidu_push(url):
         if result.get('success') != 1 or result.get('not_same_site') or result.get('not_valid'):
             raise ValueError()
     except HTTPError as e:
-        raise RuntimeError(f'Baidu HTTP {e.code}. Check quota and secret.') from None
-    except Exception:
-        raise RuntimeError('Baidu HTTPS or API error. Check quota, site and token.') from None
+        raise RuntimeError(
+            f'Baidu HTTP error: {e.code}'
+        ) from None
+
+    except Exception as e:
+        reason = getattr(e, 'reason', None)
+        detail = type(e).__name__
+
+        if reason is not None:
+            detail += f' / {type(reason).__name__}'
+
+        raise RuntimeError(
+            f'Baidu request failed: {detail}'
+        ) from None
     print('Baidu success=1 remain=',remaining)
     return remaining
 
