@@ -6,6 +6,11 @@
   {{- $photos = where $photos "Params.robotsNoIndex" "!=" true -}}
   {{- $pages = union $pages $photos -}}
 {{- end -}}
+{{/* 允许任意栏目文章主动进入首页 */}}
+{{- $extraPages := where site.RegularPages "Params.showOnHome" true -}}
+{{- $extraPages = where $extraPages "Params.searchHidden" "!=" true -}}
+{{- $extraPages = where $extraPages "Params.robotsNoIndex" "!=" true -}}
+{{- $pages = union $pages $extraPages -}}
 {{- $pages = where $pages "Params.hiddenInHomeList" "!=" true -}}
 {{- $pages = $pages.ByDate.Reverse -}}
 {{/* 首页推荐：固定文章优先，其余按发布时间补齐四篇。 */}}

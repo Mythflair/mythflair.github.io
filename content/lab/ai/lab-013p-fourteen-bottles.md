@@ -13,6 +13,7 @@ cover:
   alt: "紫塞 AI 实验室 LAB-013P：14 瓶可口可乐"
 ShowToc: true
 TocOpen: false
+showOnHome: true
 wechatPublished: false
 homePinned: false
 homeWeight: 0
