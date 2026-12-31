@@ -1,7 +1,6 @@
 ---
 title: "14 瓶可口可乐：让明天的顾客来阅卷"
 date: 2026-12-30T17:00:00+08:00
-publishDate: 2026-12-31T11:40:00+08:00
 author: "沈楠"
 url: "/lab/ai/013p/"
 draft: false
