@@ -14,8 +14,8 @@
 {{- if .IsHome }}
 {{ with site.Params.keywords -}}<meta name="keywords" content="{{- range $i, $e := . }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}">{{ end }}
 {{- else }}
-<meta name="keywords" content="{{ if .Params.keywords -}}
-    {{- range $i, $e := .Params.keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- else }}
+<meta name="keywords" content="{{ if .Keywords -}}
+    {{- range $i, $e := .Keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- else }}
     {{- range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }} {{- end -}}">
 {{- end }}
 <meta name="description" content="{{- if in (slice "term" "taxonomy") .Kind }}{{ .Title }} · {{ len .RegularPages }} {{ if eq .Lang "en" }}articles on ZISAI{{ else if eq .Lang "ja" }}件の記事 — 紫塞{{ else }}篇相关文章 · 紫塞{{ end }}{{- else }}{{- with .Description }}{{ . }}{{- else }}{{- if or .IsPage .IsSection}}

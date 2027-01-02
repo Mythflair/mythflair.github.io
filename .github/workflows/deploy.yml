@@ -23,18 +23,17 @@ jobs:
           submodules: recursive
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v2
+        uses: peaceiris/actions-hugo@v3.3.0
         with:
-          hugo-version: '0.167.0' # 改为你的本地版本
-          extended: true
+          hugo-version: '0.174.0' # 改为你的本地版本
       # 缓存 Hugo 生成的图片及资源
       - name: Cache Hugo resources
         uses: actions/cache@v6
         with:
           path: resources/_gen
-          key: ${{ runner.os }}-hugo-0.167.0-v1-${{ hashFiles('static/images/**', 'assets/**', 'content/**/*.webp', 'content/**/*.jpg', 'content/**/*.jpeg', 'content/**/*.png', 'content/**/*.avif', 'content/**/*.gif', 'hugo.toml') }}
+          key: ${{ runner.os }}-hugo-0.174.0-v1-${{ hashFiles('static/images/**', 'assets/**', 'content/**/*.webp', 'content/**/*.jpg', 'content/**/*.jpeg', 'content/**/*.png', 'content/**/*.avif', 'content/**/*.gif', 'hugo.toml') }}
           restore-keys: |
-            ${{ runner.os }}-hugo-0.167.0-v1-
+            ${{ runner.os }}-hugo-0.174.0-v1-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
