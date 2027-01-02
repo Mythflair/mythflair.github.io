@@ -18,7 +18,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
 
@@ -34,7 +34,7 @@ jobs:
           key: ${{ runner.os }}-hugo-0.174.0-v1-${{ hashFiles('static/images/**', 'assets/**', 'content/**/*.webp', 'content/**/*.jpg', 'content/**/*.jpeg', 'content/**/*.png', 'content/**/*.avif', 'content/**/*.gif', 'hugo.toml') }}
           restore-keys: |
             ${{ runner.os }}-hugo-0.174.0-v1-
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -47,7 +47,7 @@ jobs:
           python scripts/check_site.py public
           python scripts/check_seo.py public
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: validated-site
           path: public/
@@ -60,7 +60,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: validated-site
           path: public/
@@ -82,14 +82,14 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: validated-site
           path: public/
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python -m pip install beautifulsoup4==4.13.4
@@ -112,7 +112,7 @@ jobs:
         env:
           SEND: ${{ vars.INDEXNOW_ENABLED }}
         run: python scripts/zisai_indexnow.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: zisai-indexnow-v1
           path: ${{ runner.temp }}/indexnow/state.json
@@ -129,14 +129,14 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: validated-site
           path: public/
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: python -m pip install beautifulsoup4==4.13.4
@@ -162,7 +162,7 @@ jobs:
           BAIDU_TOKEN: ${{ secrets.BAIDU_TOKEN }}
           SEND: ${{ vars.BAIDU_ENABLED }}
         run: python scripts/zisai_indexnow.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
         with:
           name: zisai-baidu-v2
