@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>网站优化 on 紫塞</title>
+    <link>https://zisai.com/tags/%E7%BD%91%E7%AB%99%E4%BC%98%E5%8C%96/</link>
+    <description>Recent content in 网站优化 on 紫塞</description>
+    <image>
+      <title>紫塞</title>
+      <url>https://zisai.com/images/site/zisai-share-q88.webp</url>
+      <link>https://zisai.com/images/site/zisai-share-q88.webp</link>
+    </image>
+    <generator>Hugo -- 0.174.0</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sun, 27 Dec 2026 20:20:00 +0800</lastBuildDate>
+    <atom:link href="https://zisai.com/tags/%E7%BD%91%E7%AB%99%E4%BC%98%E5%8C%96/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>从291秒到4.5秒，我只给紫塞加了几行代码</title>
+      <link>https://zisai.com/posts/hugo-from-291-seconds-to-4-5/</link>
+    <pubDate>Sun, 27 Dec 2026 20:20:00 +0800</pubDate>
+      <guid>https://zisai.com/posts/hugo-from-291-seconds-to-4-5/</guid>
+      <description>给紫塞的 GitHub Actions 加上 Hugo 图片资源缓存。同一次提交，第一次构建用了 291.552 秒，第二次只用了 4.506 秒。</description>
+    </item>
+  </channel>
+</rss>

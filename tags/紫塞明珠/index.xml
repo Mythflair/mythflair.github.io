@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>紫塞明珠 on 紫塞</title>
+    <link>https://zisai.com/tags/%E7%B4%AB%E5%A1%9E%E6%98%8E%E7%8F%A0/</link>
+    <description>Recent content in 紫塞明珠 on 紫塞</description>
+    <image>
+      <title>紫塞</title>
+      <url>https://zisai.com/images/site/zisai-share-q88.webp</url>
+      <link>https://zisai.com/images/site/zisai-share-q88.webp</link>
+    </image>
+    <generator>Hugo -- 0.174.0</generator>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 02 Jan 2027 14:00:00 +0800</lastBuildDate>
+    <atom:link href="https://zisai.com/tags/%E7%B4%AB%E5%A1%9E%E6%98%8E%E7%8F%A0/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>来自北极星的一封邮件</title>
+      <link>https://zisai.com/posts/a-letter-from-the-north-star/</link>
+    <pubDate>Sat, 02 Jan 2027 14:00:00 +0800</pubDate>
+      <guid>https://zisai.com/posts/a-letter-from-the-north-star/</guid>
+      <description>2027年的第二天，收到一封来自昔日紫塞明珠网用户的邮件。一碗板面、两瓶可乐、一个126邮箱，以及一代人共同的互联网记忆。</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,36 @@
+.zs-star{background:#091625;color:#e4eef9;line-height:1.6;font-size:16px;border-radius:16px;overflow:hidden;margin:2rem 0;color-scheme:dark}
+.zs-star.focus{position:fixed;inset:0;z-index:9999;overflow:auto;border-radius:0;margin:0}
+.zs-star .zs-tools:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;padding:16px 3%;background:#102339;position:sticky;top:0;z-index:2}
+.zs-star .zs-tools button{border:1px solid #547288;border-radius:30px;padding:6px 14px;color:#edf5ff;font:inherit;font-size:14px;cursor:pointer}
+.zs-star button[aria-pressed=true]{background:#c2e6ee;color:#0a2230}
+.zs-star .zs-sky,.zs-star .zs-table{overflow:auto}
+.zs-star .zs-sky svg{display:block;width:100%;min-width:860px;max-width:none;height:auto;margin:0}
+.zs-star .zs-sky.zoom svg{width:165%;min-width:1290px}
+.zs-star .zs-sky:not(.raw) image{filter:contrast(1.27) saturate(1.12) brightness(1.11)}
+.zs-star .raw g{display:none}
+.zs-star .ori{color:#92edeb}
+.zs-star .cma{color:#ffdb91}
+.zs-star g,.zs-star tbody tr{cursor:pointer}
+.zs-star g{stroke:currentColor;stroke-width:2}
+.zs-star rect{fill:#071524;fill-opacity:.9;stroke-opacity:.7}
+.zs-star g:is(:hover,.active,:focus) rect{stroke-width:4;fill:#0d283e}
+.zs-star g.active circle{stroke-width:5}
+.zs-star g text{fill:currentColor;stroke:none;font-size:26px;font-weight:600}
+.zs-star g text.sub{fill:#f7faff;font-size:25px;font-weight:400}
+.zs-star .zs-note{padding:16px 3%;background:#162a40}
+.zs-star .zs-table{padding:12px 3% 24px}
+.zs-star .zs-table table{display:table;min-width:380px;width:100%;border-collapse:collapse;text-align:left;margin:0;font-variant-numeric:tabular-nums}
+.zs-star .zs-table table :is(td,th){border:0;border-bottom:1px solid #294057;padding:10px 5px;white-space:nowrap}
+.zs-star .zs-table table th{color:#b7cede;font-weight:400;font-size:14px;background:none;text-align:left}
+.zs-star .zs-table table :is(td,th):last-child{text-align:right}
+.zs-star .zs-table em{font-size:.8em;margin-left:10px;color:#b5c9dc;font-style:normal}
+.zs-star tbody tr:is(.active,:hover,:focus){background:#1b3249}
+.zs-star :focus-visible{outline:2px solid #ffc66b;outline-offset:-2px}
+@media(max-width:700px){
+  .zs-star .zs-table{padding-inline:1.5%}
+  .zs-star .zs-table table{min-width:304px;width:100%}
+  .zs-star{font-size:14px}
+  .zs-star .zs-tools button{padding:5px 8px;font-size:12px}
+  .zs-star .zs-table em{display:block;margin:0}
+  .zs-star .zs-table table :is(td,th){padding:8px 2px;font-size:12px}
+}
