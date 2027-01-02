@@ -1,6 +1,9 @@
 {{- /* Process directly from the original. A resize and text filter share one encode. */ -}}
 {{- $image := .image -}}
 {{- $spec := .spec -}}
+{{- if or (le $image.Width 0) (le $image.Height 0) (le .width 0) -}}
+  {{- errorf "ZISAI: invalid watermark image dimensions: %s (%dx%d), target width: %v" $image.Name $image.Width $image.Height .width -}}
+{{- else -}}
 {{- $scale := math.Min 1 (div (float .width) $image.Width) -}}
 {{- with .height -}}
   {{- $scale = math.Min $scale (div (float .) $image.Height) -}}
@@ -29,5 +32,6 @@
   {{- $image = $image.Filter (images.Process ($spec | default "webp q85")) (images.Text .text $options) -}}
 {{- else if $spec -}}
   {{- $image = $image.Process $spec -}}
+{{- end -}}
 {{- end -}}
 {{- return $image -}}

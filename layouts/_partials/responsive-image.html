@@ -16,7 +16,9 @@
   {{- end -}}
   {{- with $res -}}
     {{- $result = merge $result (dict "src" .RelPermalink "original" .RelPermalink) -}}
-    {{- if reflect.IsImageResourceProcessable . -}}
+    {{- if and (reflect.IsImageResourceProcessable .) (or (le .Width 0) (le .Height 0)) -}}
+      {{- errorf "ZISAI: invalid image dimensions: %s (%dx%d)" $path .Width .Height -}}
+    {{- else if reflect.IsImageResourceProcessable . -}}
       {{- $result = merge $result (dict "width" .Width "height" .Height) -}}
       {{- /* Keep GIF, APNG and animated WebP originals to avoid losing animation. */ -}}
       {{- $animated := or (eq .MediaType.SubType "gif") (and (eq .MediaType.SubType "png") (strings.Contains .Content "acTL")) (and (eq .MediaType.SubType "webp") (strings.Contains .Content "ANIM")) -}}

@@ -10,7 +10,7 @@ root = Path(sys.argv[1])
 for file in root.rglob('*.html'):
     html = file.read_text(encoding="utf-8")
     """禁止页面出现任何 Google 广告或统计外链"""
-    """assert not re.search(r'adsbygoogle|googletagmanager\.com|google-analytics\.com', html), file"""
+    # assert not re.search(r'adsbygoogle|googletagmanager\.com|google-analytics\.com', html), file
     """现改为只拦截广告脚本，下面这一行"""
     assert not re.search(r'adsbygoogle', html), file
     assert len(re.findall(r'<h1[ >]', html)) <= 1, file
